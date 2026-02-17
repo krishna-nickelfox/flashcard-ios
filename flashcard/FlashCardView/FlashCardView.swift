@@ -44,6 +44,15 @@ class FlashCardView: UIView {
 
     @IBOutlet weak var hideWordButtonView: UIView!
     
+    
+    @IBOutlet weak var topSpacerView: UIView!
+    @IBOutlet weak var bottomSpacerView: UIView!
+    @IBOutlet weak var wordAndMeaningView: UIView!
+    
+    
+    @IBOutlet weak var hideButtonLineView: UIView!
+    
+    
     weak var delegate: FlashCardViewProtocol?
     var wordMeaning: WordMeaning?
     var cardType: FlashCardType
@@ -61,11 +70,13 @@ class FlashCardView: UIView {
     
     private func initialSetup() {
         self.setup()
-        
+        self.topSpacerView.backgroundColor = UIColor(hexString: "#FFFFFF")
+        self.bottomSpacerView.backgroundColor = UIColor(hexString: "#FFFFFF")
+        self.wordAndMeaningView.backgroundColor = UIColor(hexString: "#FFFFFF")
+        self.wordView.backgroundColor = UIColor(hexString: "#FFFFFF")
         self.meaningView.cornerRadius = 8
-        self.meaningView.borderWidth = 1
         self.innerView.cornerRadius = 8
-        self.hideMeaningButton.cornerRadius = 25
+        self.hideMeaningButton.cornerRadius = 12
         self.hideMeaningButton.backgroundColor = FlashcardColor.lightPinkColor
         self.hideMeaningButton.setTitleColor(FlashcardColor.primaryColor, for: .normal)
         
@@ -77,12 +88,16 @@ class FlashCardView: UIView {
             self.hideMeaningButton.titleEdgeInsets = UIEdgeInsets(top: 0, left: 8, bottom: 0, right: 0)
         }
         
-        self.revealWordButton.cornerRadius = 25
+        self.revealWordButton.cornerRadius = 12
+
         self.chapterNumber.setFont(FlashCardFont.h14)
         self.chapterName.setFont(FlashCardFont.p12)
         self.wordLabel.setFont(FlashCardFont.h24)
+        self.wordLabel.textColor = UIColor(hexString: "#000000")
         self.meaningTextView.setFont(FlashCardFont.p14)
         self.hideWordButton.setFont(FlashCardFont.h14)
+        self.hideWordButton.setTitleColor(.systemRed, for: .normal)
+        self.hideButtonLineView.backgroundColor = .systemRed
         self.hideMeaningButton.setFont(FlashCardFont.h14)
         self.revealWordButton.setFont(FlashCardFont.h14)
         self.hideWordButton.setTitle(FlashCardConstant.hideWord, for: .normal)
@@ -135,6 +150,7 @@ class FlashCardView: UIView {
         layer.shouldRasterize = true
         layer.rasterizationScale = UIScreen.main.scale
         layer.cornerRadius = 12
+        self.outerView.backgroundColor = UIColor(hexString: "#FFFFFF")
         self.outerView.borderWidth = 1
         self.outerView.borderColor = FlashcardColor.offWhiteColor
         self.outerView.cornerRadius = 16
@@ -252,25 +268,59 @@ class FlashCardView: UIView {
     }
  
     private func updateRevealButton(isSelected: Bool) {
+
         func updateHeight(for text: String) {
-            let maxheight = max(text.height(withConstrainedWidth: self.revealWordButton.bounds.width,
-                                            font: AppFont.getFont(fontType: FlashCardFont.h4)),
-                             revealButtonHeight)
-            let textHeight = text.height(withConstrainedWidth: self.revealWordButton.bounds.width,
-                                   font: AppFont.getFont(fontType: FlashCardFont.h4))
-            self.revealWordButtonHeightConstraint.constant = maxheight
-            if textHeight == maxheight {
+            let maxHeight = max(
+                text.height(
+                    withConstrainedWidth: self.revealWordButton.bounds.width,
+                    font: AppFont.getFont(fontType: FlashCardFont.h4)
+                ),
+                revealButtonHeight
+            )
+
+            let textHeight = text.height(
+                withConstrainedWidth: self.revealWordButton.bounds.width,
+                font: AppFont.getFont(fontType: FlashCardFont.h4)
+            )
+
+            self.revealWordButtonHeightConstraint.constant = maxHeight
+            if textHeight == maxHeight {
                 self.revealWordButtonHeightConstraint.constant += 10
             }
         }
-        
+
         self.hideWordButtonView.isHidden = !isSelected
-        let text = isSelected ? self.wordMeaning?.word ?? "" : FlashCardConstant.revealWord
-        let color = isSelected ? FlashcardColor.offWhiteColor : FlashcardColor.primaryColor
+
+        let text = isSelected
+            ? self.wordMeaning?.word ?? ""
+            : FlashCardConstant.revealWord
+
+        let backgroundColor = isSelected
+            ? FlashcardColor.offWhiteColor
+            : FlashcardColor.lightPinkColor
+
         updateHeight(for: text)
+
+        // ✅ Common
         self.revealWordButton.setTitle(text, for: .normal)
-        self.revealWordButton.backgroundColor = color
+
+        if isSelected {
+            // 🔥 SELECTED STATE
+            self.revealWordButton.setTitleColor(.black, for: .normal)
+            self.revealWordButton.backgroundColor = backgroundColor
+
+            self.revealWordButton.layer.borderColor = UIColor.black.cgColor
+            self.revealWordButton.layer.borderWidth = 1
+        } else {
+            // 🔥 NORMAL / HIDE STATE
+            self.revealWordButton.setTitleColor(FlashcardColor.primaryColor, for: .normal)
+            self.revealWordButton.backgroundColor = backgroundColor
+
+            self.revealWordButton.layer.borderWidth = 0
+            self.revealWordButton.layer.borderColor = nil
+        }
     }
+
     
     private func enableScroll(_ enable: Bool) {
         if enable {

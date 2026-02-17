@@ -9,22 +9,24 @@
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <customFonts key="customFonts">
-        <array key="Poppins-Bold.ttf">
-            <string>Poppins-Bold</string>
+        <array key="OpenSans-Bold.ttf">
+            <string>OpenSans-Bold</string>
         </array>
-        <array key="Poppins-Regular.ttf">
-            <string>Poppins-Regular</string>
+        <array key="OpenSans-Regular.ttf">
+            <string>OpenSans-Regular</string>
         </array>
-        <array key="Poppins-SemiBold.ttf">
-            <string>Poppins-SemiBold</string>
+        <array key="OpenSans-SemiBold.ttf">
+            <string>OpenSans-SemiBold</string>
         </array>
     </customFonts>
     <objects>
         <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="FlashCardView" customModule="flashcard" customModuleProvider="target">
             <connections>
+                <outlet property="bottomSpacerView" destination="Yhw-iB-q7F" id="r5x-zi-t1T"/>
                 <outlet property="chapterName" destination="ykJ-nV-tQj" id="nGq-yj-QQK"/>
                 <outlet property="chapterNumber" destination="huH-nN-vXg" id="USK-cH-dBT"/>
                 <outlet property="chapterView" destination="JZW-1l-cGP" id="rsi-W9-eXL"/>
+                <outlet property="hideButtonLineView" destination="gZl-st-vZM" id="xIV-sa-DV0"/>
                 <outlet property="hideMeaningButton" destination="uiK-1d-c7r" id="S99-h3-NxV"/>
                 <outlet property="hideWordButton" destination="vdV-OA-cFt" id="NTn-g1-cTu"/>
                 <outlet property="hideWordButtonView" destination="1Xb-bD-qAY" id="kaD-Ig-Dvu"/>
@@ -37,6 +39,8 @@
                 <outlet property="revealMeaningButtonView" destination="C4O-IQ-Jh0" id="ADn-0V-BNZ"/>
                 <outlet property="revealWordButton" destination="mOU-aL-MbP" id="hCA-vt-heE"/>
                 <outlet property="revealWordButtonHeightConstraint" destination="mPt-4V-2kV" id="jUr-Hc-QvC"/>
+                <outlet property="topSpacerView" destination="5as-d4-Nc7" id="vTi-EK-fri"/>
+                <outlet property="wordAndMeaningView" destination="7pK-2j-Nxi" id="U6U-k4-07G"/>
                 <outlet property="wordLabel" destination="ugi-OX-DUh" id="qUd-S0-lR7"/>
                 <outlet property="wordView" destination="uvY-6i-sOF" id="8t6-wS-qzx"/>
             </connections>
@@ -50,18 +54,18 @@
                     <rect key="frame" x="0.0" y="45" width="375" height="622"/>
                     <subviews>
                         <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="5as-d4-Nc7" userLabel="TopSpacerView">
-                            <rect key="frame" x="0.0" y="24" width="375" height="182"/>
+                            <rect key="frame" x="0.0" y="24" width="375" height="181"/>
                             <color key="backgroundColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                             <constraints>
                                 <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="30" id="eAs-T4-zWa"/>
                             </constraints>
                         </view>
                         <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="7pK-2j-Nxi" userLabel="WordAndMeaningView">
-                            <rect key="frame" x="24" y="214" width="327" height="194"/>
+                            <rect key="frame" x="24" y="213" width="327" height="196.5"/>
                             <subviews>
                                 <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" minimumScaleFactor="0.5" translatesAutoresizingMaskIntoConstraints="NO" id="ugi-OX-DUh" userLabel="WordLabel">
                                     <rect key="frame" x="0.0" y="0.0" width="327" height="77"/>
-                                    <fontDescription key="fontDescription" name="Poppins-SemiBold" family="Poppins" pointSize="24"/>
+                                    <fontDescription key="fontDescription" name="OpenSans-SemiBold" family="Open Sans" pointSize="24"/>
                                     <color key="textColor" red="1" green="1" blue="1" alpha="1" colorSpace="calibratedRGB"/>
                                     <nil key="highlightedColor"/>
                                 </label>
@@ -69,14 +73,14 @@
                                     <rect key="frame" x="0.0" y="0.0" width="327" height="77"/>
                                     <subviews>
                                         <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="1Xb-bD-qAY" userLabel="HideButtonView">
-                                            <rect key="frame" x="130.5" y="48" width="66" height="29"/>
+                                            <rect key="frame" x="128.5" y="48" width="70" height="29"/>
                                             <subviews>
                                                 <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="vdV-OA-cFt" userLabel="HideWordButton">
-                                                    <rect key="frame" x="0.0" y="0.0" width="66" height="34"/>
+                                                    <rect key="frame" x="0.0" y="0.0" width="70" height="34"/>
                                                     <constraints>
                                                         <constraint firstAttribute="height" constant="34" id="QIx-pG-2pb"/>
                                                     </constraints>
-                                                    <fontDescription key="fontDescription" name="Poppins-Regular" family="Poppins" pointSize="14"/>
+                                                    <fontDescription key="fontDescription" name="OpenSans-Regular" family="Open Sans" pointSize="14"/>
                                                     <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
                                                     <state key="normal" title="Hide Word">
                                                         <color key="titleColor" red="0.96862745100000003" green="0.75294117650000003" blue="0.015686274510000001" alpha="1" colorSpace="calibratedRGB"/>
@@ -86,14 +90,14 @@
                                                     </connections>
                                                 </button>
                                                 <view opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="gZl-st-vZM" userLabel="LineView">
-                                                    <rect key="frame" x="0.0" y="27" width="66" height="1"/>
+                                                    <rect key="frame" x="0.0" y="27" width="70" height="1"/>
                                                     <color key="backgroundColor" red="0.96862745100000003" green="0.75294117650000003" blue="0.015686274510000001" alpha="1" colorSpace="calibratedRGB"/>
                                                     <constraints>
                                                         <constraint firstAttribute="height" constant="1" id="Zce-WK-w5D"/>
                                                     </constraints>
                                                 </view>
                                             </subviews>
-                                            <color key="backgroundColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                             <constraints>
                                                 <constraint firstItem="vdV-OA-cFt" firstAttribute="leading" secondItem="1Xb-bD-qAY" secondAttribute="leading" id="4bg-dQ-Kj6"/>
                                                 <constraint firstAttribute="trailing" secondItem="vdV-OA-cFt" secondAttribute="trailing" id="fKm-VL-gZc"/>
@@ -111,7 +115,7 @@
                                                 <constraint firstAttribute="width" constant="190" id="UbX-iG-t3b"/>
                                                 <constraint firstAttribute="height" constant="48" id="mPt-4V-2kV"/>
                                             </constraints>
-                                            <fontDescription key="fontDescription" name="Poppins-Regular" family="Poppins" pointSize="14"/>
+                                            <fontDescription key="fontDescription" name="OpenSans-Regular" family="Open Sans" pointSize="14"/>
                                             <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
                                             <state key="normal">
                                                 <color key="titleColor" red="0.0" green="0.0" blue="0.0" alpha="1" colorSpace="calibratedRGB"/>
@@ -134,7 +138,7 @@
                                     </constraints>
                                     <userDefinedRuntimeAttributes>
                                         <userDefinedRuntimeAttribute type="number" keyPath="borderWidth">
-                                            <real key="value" value="1"/>
+                                            <real key="value" value="0.0"/>
                                         </userDefinedRuntimeAttribute>
                                         <userDefinedRuntimeAttribute type="number" keyPath="cornerRadius">
                                             <real key="value" value="25"/>
@@ -142,24 +146,24 @@
                                     </userDefinedRuntimeAttributes>
                                 </view>
                                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="vsu-DP-6wR" userLabel="MeaningView">
-                                    <rect key="frame" x="0.0" y="87" width="327" height="107"/>
+                                    <rect key="frame" x="0.0" y="87" width="327" height="109.5"/>
                                     <subviews>
                                         <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="l1f-0Q-OAb" userLabel="InnerView">
-                                            <rect key="frame" x="10" y="12" width="307" height="83"/>
+                                            <rect key="frame" x="10" y="12" width="307" height="85.5"/>
                                             <subviews>
                                                 <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" translatesAutoresizingMaskIntoConstraints="NO" id="ZJk-z5-AnI">
-                                                    <rect key="frame" x="0.0" y="0.0" width="307" height="83"/>
+                                                    <rect key="frame" x="0.0" y="0.0" width="307" height="85.5"/>
                                                     <subviews>
                                                         <textView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" bounces="NO" scrollEnabled="NO" showsHorizontalScrollIndicator="NO" bouncesZoom="NO" editable="NO" textAlignment="natural" selectable="NO" translatesAutoresizingMaskIntoConstraints="NO" id="OQn-s7-mYf">
-                                                            <rect key="frame" x="0.0" y="0.0" width="307" height="33"/>
+                                                            <rect key="frame" x="0.0" y="0.0" width="307" height="35.5"/>
                                                             <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
-                                                            <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
-                                                            <fontDescription key="fontDescription" name="Poppins-Regular" family="Poppins" pointSize="14"/>
+                                                            <color key="textColor" red="0.38823529411764707" green="0.39215686274509803" blue="0.40000000000000002" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                                            <fontDescription key="fontDescription" name="OpenSans-Regular" family="Open Sans" pointSize="14"/>
                                                             <textInputTraits key="textInputTraits" autocapitalizationType="sentences"/>
                                                             <dataDetectorType key="dataDetectorTypes" address="YES"/>
                                                         </textView>
                                                         <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="C4O-IQ-Jh0" userLabel="RevealButtonView">
-                                                            <rect key="frame" x="0.0" y="33" width="307" height="50"/>
+                                                            <rect key="frame" x="0.0" y="35.5" width="307" height="50"/>
                                                             <subviews>
                                                                 <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="uiK-1d-c7r">
                                                                     <rect key="frame" x="63" y="1" width="181" height="48"/>
@@ -168,7 +172,7 @@
                                                                         <constraint firstAttribute="width" constant="181" id="7T8-6i-nQQ"/>
                                                                         <constraint firstAttribute="height" constant="48" id="HLc-Dv-CgL"/>
                                                                     </constraints>
-                                                                    <fontDescription key="fontDescription" name="Poppins-SemiBold" family="Poppins" pointSize="14"/>
+                                                                    <fontDescription key="fontDescription" name="OpenSans-SemiBold" family="Open Sans" pointSize="14"/>
                                                                     <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
                                                                     <state key="normal">
                                                                         <color key="titleColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
@@ -188,7 +192,7 @@
                                                     </subviews>
                                                 </stackView>
                                             </subviews>
-                                            <color key="backgroundColor" name="636466"/>
+                                            <color key="backgroundColor" red="0.93725490196078431" green="0.93725490196078431" blue="0.93725490196078431" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                             <constraints>
                                                 <constraint firstItem="ZJk-z5-AnI" firstAttribute="top" secondItem="l1f-0Q-OAb" secondAttribute="top" id="Oed-Qm-JyD"/>
                                                 <constraint firstAttribute="trailing" secondItem="ZJk-z5-AnI" secondAttribute="trailing" id="h2c-Gs-Yjt"/>
@@ -197,7 +201,7 @@
                                             </constraints>
                                         </view>
                                     </subviews>
-                                    <color key="backgroundColor" name="636466"/>
+                                    <color key="backgroundColor" red="0.93725490196078431" green="0.93725490196078431" blue="0.93725490196078431" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                     <constraints>
                                         <constraint firstItem="l1f-0Q-OAb" firstAttribute="top" secondItem="vsu-DP-6wR" secondAttribute="top" constant="12" id="9Su-lT-GrM"/>
                                         <constraint firstAttribute="bottom" secondItem="l1f-0Q-OAb" secondAttribute="bottom" constant="12" id="Lcd-Sj-yUn"/>
@@ -222,15 +226,15 @@
                             </constraints>
                         </view>
                         <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Yhw-iB-q7F" userLabel="BottomSpacerView">
-                            <rect key="frame" x="0.0" y="416" width="375" height="162"/>
+                            <rect key="frame" x="0.0" y="417.5" width="375" height="160.5"/>
                             <color key="backgroundColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                             <constraints>
                                 <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="30" id="JC5-yK-Wdo"/>
                             </constraints>
                         </view>
                         <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="DGD-Lg-sta">
-                            <rect key="frame" x="16" y="579" width="70" height="33"/>
-                            <fontDescription key="fontDescription" name="Poppins-Bold" family="Poppins" pointSize="18"/>
+                            <rect key="frame" x="16" y="575" width="78" height="37"/>
+                            <fontDescription key="fontDescription" name="OpenSans-Bold" family="Open Sans" pointSize="18"/>
                             <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
                             <state key="normal" title="Previous">
                                 <color key="titleColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
@@ -240,8 +244,8 @@
                             </connections>
                         </button>
                         <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="6m9-JL-Rfk">
-                            <rect key="frame" x="321" y="579" width="38" height="33"/>
-                            <fontDescription key="fontDescription" name="Poppins-Bold" family="Poppins" pointSize="18"/>
+                            <rect key="frame" x="315" y="575" width="44" height="37"/>
+                            <fontDescription key="fontDescription" name="OpenSans-Bold" family="Open Sans" pointSize="18"/>
                             <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
                             <state key="normal" title="Next">
                                 <color key="titleColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
@@ -271,20 +275,20 @@
                     </constraints>
                 </view>
                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="JZW-1l-cGP" userLabel="ChapterView">
-                    <rect key="frame" x="50" y="21" width="275" height="38.5"/>
+                    <rect key="frame" x="50" y="21" width="275" height="44"/>
                     <subviews>
                         <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="2" translatesAutoresizingMaskIntoConstraints="NO" id="vSh-M7-mwQ">
-                            <rect key="frame" x="10" y="3" width="255" height="32.5"/>
+                            <rect key="frame" x="10" y="3" width="255" height="38"/>
                             <subviews>
                                 <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="huH-nN-vXg" userLabel="ChapterNumber">
-                                    <rect key="frame" x="0.0" y="0.0" width="255" height="16.5"/>
-                                    <fontDescription key="fontDescription" name="Poppins-SemiBold" family="Poppins" pointSize="14"/>
+                                    <rect key="frame" x="0.0" y="0.0" width="255" height="19.5"/>
+                                    <fontDescription key="fontDescription" name="OpenSans-SemiBold" family="Open Sans" pointSize="14"/>
                                     <color key="textColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                     <nil key="highlightedColor"/>
                                 </label>
                                 <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" minimumScaleFactor="0.69999999999999996" translatesAutoresizingMaskIntoConstraints="NO" id="ykJ-nV-tQj" userLabel="ChapterName">
-                                    <rect key="frame" x="0.0" y="18.5" width="255" height="14"/>
-                                    <fontDescription key="fontDescription" name="Poppins-Regular" family="Poppins" pointSize="12"/>
+                                    <rect key="frame" x="0.0" y="21.5" width="255" height="16.5"/>
+                                    <fontDescription key="fontDescription" name="OpenSans-Regular" family="Open Sans" pointSize="12"/>
                                     <color key="textColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                     <nil key="highlightedColor"/>
                                 </label>
@@ -316,9 +320,6 @@
         </view>
     </objects>
     <resources>
-        <namedColor name="636466">
-            <color red="0.3880000114440918" green="0.3919999897480011" blue="0.40000000596046448" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-        </namedColor>
         <namedColor name="F7C004">
             <color red="0.96899998188018799" green="0.75300002098083496" blue="0.016000000759959221" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </namedColor>

@@ -17,15 +17,15 @@ enum FlashCardFont: FontProvider {
     var name: String {
         switch self {
         case .p7, .p8, .h1, .h2, .h3, .h14, .h24, .h4:
-            return "Poppins-SemiBold"
+            return "OpenSans-SemiBold"
         case .p1, .p2, .p3, .p4, .p5, .p6, .p12, .p13, .p14, .p24, .h16:
-            return "Poppins-Regular"
+            return "OpenSans-Regular"
         case .m1, .m4, .m6, .m8, .m9, .m10:
-            return "Lato-Bold"
+            return "OpenSans-Bold"
         case .m2:
-            return "Helvetica Neue Bold"
+            return "OpenSans-Bold"
         case .m3, .m7, .m14, .m16:
-            return "Lato-Regular"
+            return "OpenSans-Regular"
         }
     }
     

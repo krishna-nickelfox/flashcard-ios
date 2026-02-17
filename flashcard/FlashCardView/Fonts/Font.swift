@@ -41,15 +41,15 @@ enum FontType: FontProvider {
     var name: String {
         switch self {
         case .h1, .h2, .h3, .p7, .p8:
-            return "Poppins-SemiBold"
+            return "OpenSans-SemiBold"
         case .p1, .p2, .p3, .p4, .p5, .p6:
-            return "Poppins-Regular"
+            return "OpenSans-Regular"
         case .m1, .m4, .m6, .m8, .m9 , .m10:
-            return "Lato-Bold"
+            return "OpenSans-Bold"
         case .m2:
-            return "Helvetica Neue Bold"
+            return "OpenSans-Bold"
         case .m3, .m7:
-            return "Lato-Regular"
+            return "OpenSans-Regular"
         }
     }
     
