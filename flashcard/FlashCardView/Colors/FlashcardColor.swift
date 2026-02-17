@@ -33,7 +33,11 @@ struct FlashcardColor {
     }
     
     static var primaryColor: UIColor {
-        return UIColor(hexString: "F7C004")
+        return UIColor(hexString: "B83A3A")
+    }
+    
+    static var lightPinkColor: UIColor {
+        return UIColor(hexString: "F5E5E5")
     }
     
 }

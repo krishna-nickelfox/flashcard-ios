@@ -134,7 +134,7 @@ struct ZLSwipeableViewWrapper: UIViewRepresentable {
             )
             cardView.delegate = self
             cardView.isUserInteractionEnabled = true
-            cardView.backgroundColor = .black
+            cardView.backgroundColor = .clear
             
             print("Created card \(loadedCardIndex) (actual: \(actualIndex)): \(wordMeaning.word)")
             

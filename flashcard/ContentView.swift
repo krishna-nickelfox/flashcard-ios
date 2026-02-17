@@ -32,19 +32,19 @@ struct ContentView: View {
     var body: some View {
         ZStack {
             // Background
-            Color.black
+            Color(hex: "#F9F4F4")
                 .ignoresSafeArea()
             
             if viewModel.isLoading {
                 // Loading State
                 VStack(spacing: 20) {
                     ProgressView()
-                        .progressViewStyle(CircularProgressViewStyle(tint: .white))
+                        .progressViewStyle(CircularProgressViewStyle(tint: Color(hex: "#B83A3A")))
                         .scaleEffect(1.5)
                     
                     Text("Loading Flashcards...")
                         .font(.system(size: 18, weight: .medium))
-                        .foregroundColor(.white)
+                        .foregroundColor(Color(hex: "#231F20"))
                 }
             } else if let errorMessage = viewModel.errorMessage, viewModel.flashcards.isEmpty {
                 // Error State (only if no flashcards available)
@@ -55,7 +55,7 @@ struct ContentView: View {
                     
                     Text("Error Loading Flashcards")
                         .font(.system(size: 20, weight: .bold))
-                        .foregroundColor(.white)
+                        .foregroundColor(Color(hex: "#231F20"))
                     
                     Text(errorMessage)
                         .font(.system(size: 14))
@@ -70,10 +70,10 @@ struct ContentView: View {
                     }) {
                         Text("Retry")
                             .font(.system(size: 16, weight: .semibold))
-                            .foregroundColor(.black)
+                            .foregroundColor(.white)
                             .padding(.horizontal, 30)
                             .padding(.vertical, 12)
-                            .background(Color(hex: "F7C004"))
+                            .background(Color(hex: "#B83A3A"))
                             .cornerRadius(25)
                     }
                 }
@@ -86,7 +86,7 @@ struct ContentView: View {
                     
                     Text("No Flashcards Available")
                         .font(.system(size: 20, weight: .bold))
-                        .foregroundColor(.white)
+                        .foregroundColor(Color(hex: "#231F20"))
                 }
             } else {
                 // Content State
@@ -100,37 +100,81 @@ struct ContentView: View {
     }
     
     private var contentView: some View {
-        VStack(spacing: 20) {
+        VStack(spacing: 0) {
+            // Header
+            VStack(spacing: 4) {
+                HStack(alignment: .center, spacing: 0) {
+                    // Back button
+                    Button(action: {
+                        // Back button action
+                    }) {
+                        Image("back_button")
+                            .font(.system(size: 20, weight: .semibold))
+//                            .foregroundColor(Color(hex: "#231F20"))
+                            .frame(width: 44, height: 44)
+                            .background(Color.white)
+                            .cornerRadius(12)
+                    }
+                    .padding(.leading, 20)
+                    
+                    Spacer()
+                    
+                    // Title and subtitle centered
+                    VStack(spacing: 4) {
+                        Text("Flashcard")
+                            .font(.system(size: 20, weight: .bold))
+                            .foregroundColor(Color(hex: "#231F20"))
+                        
+                        Text("Essentials of Fire Fighting, 7th Edition")
+                            .font(.system(size: 14, weight: .regular))
+                            .foregroundColor(Color(hex: "#636466"))
+                    }
+                    
+                    Spacer()
+                    
+                    // Invisible spacer to balance the back button
+                    Color.clear
+                        .frame(width: 44, height: 44)
+                        .padding(.trailing, 20)
+                }
+            }
+            .padding(.top, 10)
+            .padding(.bottom, 30)
             
             // Card Type Selector
-            HStack(spacing: 20) {
-                Button(action: {
-                    cardType = .keyTerm
-                }) {
-                    Text("Key Terms")
-                        .font(.system(size: 16, weight: .semibold))
-                        .foregroundColor(cardType == .keyTerm ? .black : .white)
-                        .padding(.horizontal, 20)
-                        .padding(.vertical, 10)
-                        .background(cardType == .keyTerm ? Color(hex: "F7C004") : Color.gray.opacity(0.3))
-                        .cornerRadius(20)
-                }
-                
+            HStack(spacing: 12) {
                 Button(action: {
                     cardType = .definition
                 }) {
                     Text("Definitions")
                         .font(.system(size: 16, weight: .semibold))
-                        .foregroundColor(cardType == .definition ? .black : .white)
-                        .padding(.horizontal, 20)
-                        .padding(.vertical, 10)
-                        .background(cardType == .definition ? Color(hex: "F7C004") : Color.gray.opacity(0.3))
-                        .cornerRadius(20)
+                        .foregroundColor(cardType == .definition ? .white : Color(hex: "#636466"))
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 14)
+                        .background(cardType == .definition ? Color(hex: "#B83A3A") : Color.white)
+                        .cornerRadius(12)
                 }
+                .padding(4)
+                
+                Button(action: {
+                    cardType = .keyTerm
+                }) {
+                    Text("Key Terms")
+                        .font(.system(size: 16, weight: .semibold))
+                        .foregroundColor(cardType == .keyTerm ? .white : Color(hex: "#636466"))
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 14)
+                        .background(cardType == .keyTerm ? Color(hex: "#B83A3A") : Color.white)
+                        .cornerRadius(12)
+                }
+                .padding(4)
             }
-            .padding(.top, 10)
+            .background(Color(hex: "#FFFFFF"))
+            .cornerRadius(16)
+            .padding(.horizontal, 20)
             
             Spacer()
+                .frame(height: 25)
             
             // Swipeable Card Stack
             GeometryReader { geometry in
@@ -145,59 +189,64 @@ struct ContentView: View {
             }
             .frame(height: 500)
             
-            // Add to Study Deck Checkbox
-            Button(action: {
-                toggleStudyDeck()
-            }) {
-                HStack(spacing: 12) {
-                    Image(systemName: currentFlashcard?.addToStudyDeck == true ? "checkmark.square.fill" : "square")
-                        .font(.system(size: 24))
-                        .foregroundColor(currentFlashcard?.addToStudyDeck == true ? Color(hex: "F7C004") : .white)
-                    
-                    Text("Add to Study Deck")
-                        .font(.system(size: 18, weight: .medium))
-                        .foregroundColor(.white)
-                }
-                .padding(.vertical, 12)
-            }
-            .padding(.top, 20)
+            Spacer()
+                .frame(height: 20)
             
-            // Navigation Buttons
-            HStack(spacing: 0) {
-                // Previous Button
+            // Add to Study Deck Checkbox
+            HStack {
                 Button(action: {
-                    handlePreviousButton()
+                    toggleStudyDeck()
                 }) {
-                    HStack(spacing: 8) {
-                        Image(systemName: "chevron.left")
-                            .font(.system(size: 16, weight: .bold))
-                        Text("Previous")
-                            .font(.system(size: 18, weight: .bold))
+                    HStack(spacing: 12) {
+                        Image(systemName: currentFlashcard?.addToStudyDeck == true ? "checkmark.square.fill" : "square")
+                            .font(.system(size: 24))
+                            .foregroundColor(currentFlashcard?.addToStudyDeck == true ? Color(hex: "#B83A3A") : Color(hex: "#636466"))
+                        
+                        Text("Add to my Study Deck")
+                            .font(.system(size: 16, weight: .regular))
+                            .foregroundColor(Color(hex: "#231F20"))
                     }
-                    .foregroundColor(.white)
-                    .padding(.horizontal, 20)
                     .padding(.vertical, 12)
                 }
                 
                 Spacer()
+            }
+            .padding(.horizontal, 30)
+            
+            Spacer()
+                .frame(height: 10)
+            
+            // Navigation Buttons
+            HStack(spacing: 16) {
+                // Previous Button
+                Button(action: {
+                    handlePreviousButton()
+                }) {
+                    Text("Previous")
+                        .font(.system(size: 18, weight: .semibold))
+                        .foregroundColor(Color(hex: "#B83A3A"))
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 16)
+                        .background(Color.white)
+                        .cornerRadius(12)
+                }
                 
                 // Next Button
                 Button(action: {
                     handleNextButton()
                 }) {
-                    HStack(spacing: 8) {
-                        Text("Next")
-                            .font(.system(size: 18, weight: .bold))
-                        Image(systemName: "chevron.right")
-                            .font(.system(size: 16, weight: .bold))
-                    }
-                    .foregroundColor(.white)
-                    .padding(.horizontal, 20)
-                    .padding(.vertical, 12)
+                    Text("Next")
+                        .font(.system(size: 18, weight: .semibold))
+                        .foregroundColor(Color(hex: "#B83A3A"))
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 16)
+                        .background(Color.white)
+                        .cornerRadius(12)
+                       
                 }
             }
             .padding(.horizontal, 30)
-            .padding(.top, 20)
+            .padding(.bottom, 20)
         }
     }
     

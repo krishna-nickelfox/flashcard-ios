@@ -66,6 +66,17 @@ class FlashCardView: UIView {
         self.meaningView.borderWidth = 1
         self.innerView.cornerRadius = 8
         self.hideMeaningButton.cornerRadius = 25
+        self.hideMeaningButton.backgroundColor = FlashcardColor.lightPinkColor
+        self.hideMeaningButton.setTitleColor(FlashcardColor.primaryColor, for: .normal)
+        
+        // Add icon to reveal button - eye for reveal, eye_slash for hide
+        if let iconImage = UIImage(named: "eye") {
+            self.hideMeaningButton.setImage(iconImage.withRenderingMode(.alwaysTemplate), for: .normal)
+            self.hideMeaningButton.tintColor = FlashcardColor.primaryColor
+            self.hideMeaningButton.imageEdgeInsets = UIEdgeInsets(top: 0, left: -8, bottom: 0, right: 0)
+            self.hideMeaningButton.titleEdgeInsets = UIEdgeInsets(top: 0, left: 8, bottom: 0, right: 0)
+        }
+        
         self.revealWordButton.cornerRadius = 25
         self.chapterNumber.setFont(FlashCardFont.h14)
         self.chapterName.setFont(FlashCardFont.p12)
@@ -101,6 +112,8 @@ class FlashCardView: UIView {
         super.layoutSubviews()
         self.chapterView.cornerRadius = 16
         self.chapterView.borderWidth = 1
+        self.chapterView.borderColor = FlashcardColor.primaryColor
+        self.chapterView.backgroundColor = .white
     }
     
     private func commonInit() {
@@ -115,7 +128,7 @@ class FlashCardView: UIView {
     }
     
     func setup() {
-        layer.shadowColor = UIColor.black.cgColor
+        layer.shadowColor = UIColor.white.cgColor
         layer.shadowOpacity = 0.25
         layer.shadowOffset = CGSize(width: 0, height: 1.5)
         layer.shadowRadius = 4.0
@@ -129,6 +142,7 @@ class FlashCardView: UIView {
         self.wordLabel.text = self.wordMeaning?.word
         self.meaningTextView.text = self.wordMeaning?.meaning
         self.chapterName.text = self.wordMeaning?.chapterName
+        self.chapterName.textColor = FlashcardColor.grey636466
          
         let chapterNameHeight = self.chapterName.bounds.height
         if UIDevice.current.userInterfaceIdiom == .phone,
@@ -138,7 +152,13 @@ class FlashCardView: UIView {
             self.chapterName.numberOfLines = width > chapterNameLabelMaxWidth ? 2 : 1
         }
         
-        self.chapterNumber.text = self.wordMeaning?.chapterNumber
+        // Format chapter number as "FIREFIGHTER 1: CHAPTER X"
+        if let chapterId = self.wordMeaning?.chapterId {
+            self.chapterNumber.text = "FIREFIGHTER 1: CHAPTER \(chapterId)"
+        } else {
+            self.chapterNumber.text = self.wordMeaning?.chapterNumber
+        }
+        self.chapterNumber.textColor = FlashcardColor.black231F20
         self.wordView.isHidden = self.cardType == .keyTerm
         self.wordLabel.isHidden = self.cardType == .definition
         self.hideMeaningButton.isHidden = self.cardType == .definition
@@ -198,14 +218,28 @@ class FlashCardView: UIView {
         let text = sender.isSelected ? FlashCardConstant.revealMeaning : FlashCardConstant.hideMeaning
         self.hideMeaningButton.setTitle(text, for: .normal)
         sender.isSelected = !sender.isSelected
+        
+        // Update icon based on state
+        let iconName = sender.isSelected ? "eye_slash" : "eye"
+        if let iconImage = UIImage(named: iconName) {
+            self.hideMeaningButton.setImage(iconImage.withRenderingMode(.alwaysTemplate), for: .normal)
+            self.hideMeaningButton.tintColor = FlashcardColor.primaryColor
+        }
+        
         if sender.isSelected {
             self.meaningTextView.isHidden = false
             self.meaningTextView.text = self.wordMeaning?.meaning
             self.enableScroll(true)
+            // Update button styling for revealed state
+            self.hideMeaningButton.backgroundColor = FlashcardColor.lightPinkColor
+            self.hideMeaningButton.setTitleColor(FlashcardColor.primaryColor, for: .normal)
         } else {
             self.meaningTextView.text = ""
             self.meaningTextView.isHidden = true
             self.enableScroll(false)
+            // Update button styling for hidden state
+            self.hideMeaningButton.backgroundColor = FlashcardColor.lightPinkColor
+            self.hideMeaningButton.setTitleColor(FlashcardColor.primaryColor, for: .normal)
         }
     }
     
