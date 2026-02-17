@@ -49,6 +49,11 @@ class FlashcardAPIService {
             throw APIError.invalidURL
         }
         
+        print("=== Get Flashcards Request ===")
+        print("URL: \(url.absoluteString)")
+        print("Legacy App ID: \(legacyAppId)")
+        print("Chapter IDs: \(chapterIds)")
+        
         var request = URLRequest(url: url)
         request.httpMethod = "POST"
         request.setValue("Bearer \(authToken)", forHTTPHeaderField: "Authorization")
@@ -61,7 +66,12 @@ class FlashcardAPIService {
         )
         
         do {
-            request.httpBody = try JSONEncoder().encode(requestBody)
+            let encoder = JSONEncoder()
+            request.httpBody = try encoder.encode(requestBody)
+            
+            if let jsonString = String(data: request.httpBody!, encoding: .utf8) {
+                print("Request Body: \(jsonString)")
+            }
         } catch {
             throw APIError.decodingError(error)
         }
@@ -72,6 +82,8 @@ class FlashcardAPIService {
             guard let httpResponse = response as? HTTPURLResponse else {
                 throw APIError.invalidResponse
             }
+            
+            print("Response Status Code: \(httpResponse.statusCode)")
             
             // Log response for debugging
             if let jsonString = String(data: data, encoding: .utf8) {
@@ -106,12 +118,21 @@ class FlashcardAPIService {
     func updateStudyDeck(
         endpoint: String,
         flashcardId: String,
+        legacyAppId: String,
         isAdded: Bool
     ) async throws -> StudyDeckUpdateResponse {
-        let fullEndpoint = "\(endpoint)/\(flashcardId)"
+        // Construct URL with query parameter
+        let fullEndpoint = "\(endpoint)/\(flashcardId)?legacy_app_id=\(legacyAppId)"
         guard let url = URL(string: baseURL + fullEndpoint) else {
             throw APIError.invalidURL
         }
+        
+        print("=== Update Study Deck Request ===")
+        print("URL: \(url.absoluteString)")
+        print("Method: PATCH")
+        print("Flashcard ID: \(flashcardId)")
+        print("Legacy App ID: \(legacyAppId)")
+        print("Is Added: \(isAdded)")
         
         var request = URLRequest(url: url)
         request.httpMethod = "PATCH"
@@ -122,7 +143,12 @@ class FlashcardAPIService {
         let requestBody = StudyDeckUpdateRequest(isAdded: isAdded)
         
         do {
-            request.httpBody = try JSONEncoder().encode(requestBody)
+            let encoder = JSONEncoder()
+            request.httpBody = try encoder.encode(requestBody)
+            
+            if let jsonString = String(data: request.httpBody!, encoding: .utf8) {
+                print("Request Body: \(jsonString)")
+            }
         } catch {
             throw APIError.decodingError(error)
         }
@@ -133,6 +159,8 @@ class FlashcardAPIService {
             guard let httpResponse = response as? HTTPURLResponse else {
                 throw APIError.invalidResponse
             }
+            
+            print("Response Status Code: \(httpResponse.statusCode)")
             
             // Log response for debugging
             if let jsonString = String(data: data, encoding: .utf8) {

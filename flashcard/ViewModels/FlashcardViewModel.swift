@@ -57,6 +57,7 @@ class FlashcardViewModel: ObservableObject {
             let response = try await apiService.updateStudyDeck(
                 endpoint: config.updateStudyDeckEndpoint,
                 flashcardId: flashcardId,
+                legacyAppId: config.legacyAppId,
                 isAdded: isAdded
             )
             
