@@ -18,6 +18,7 @@ struct ContentView: View {
     @State private var currentIndex = 0
     @State private var cardType: FlashCardType = .keyTerm
     @State private var coordinatorRef: ZLSwipeableViewWrapper.Coordinator?
+    @State private var isDarkMode = false
     
     var currentFlashcard: WordMeaning? {
         guard currentIndex < viewModel.flashcards.count else { return nil }
@@ -32,7 +33,7 @@ struct ContentView: View {
     var body: some View {
         ZStack {
             // Background
-            Color(hex: "#F9F4F4")
+            (isDarkMode ? Color(hex: "#1C1C1E") : Color(hex: "#F9F4F4"))
                 .ignoresSafeArea()
             
             if viewModel.isLoading {
@@ -44,7 +45,7 @@ struct ContentView: View {
                     
                     Text("Loading Flashcards...")
                         .font(.system(size: 18, weight: .medium))
-                        .foregroundColor(Color(hex: "#231F20"))
+                        .foregroundColor(isDarkMode ? .white : Color(hex: "#231F20"))
                 }
             } else if let errorMessage = viewModel.errorMessage, viewModel.flashcards.isEmpty {
                 // Error State (only if no flashcards available)
@@ -123,18 +124,20 @@ struct ContentView: View {
                     VStack(spacing: 4) {
                         Text("Flashcard")
                             .font(.system(size: 20, weight: .bold))
-                            .foregroundColor(Color(hex: "#231F20"))
+                            .foregroundColor(isDarkMode ? .white : Color(hex: "#231F20"))
                         
                         Text("Essentials of Fire Fighting, 7th Edition")
                             .font(.system(size: 14, weight: .regular))
-                            .foregroundColor(Color(hex: "#636466"))
+                            .foregroundColor(isDarkMode ? Color(hex: "#A0A0A0") : Color(hex: "#636466"))
                     }
                     
                     Spacer()
                     
-                    // Invisible spacer to balance the back button
-                    Color.clear
-                        .frame(width: 44, height: 44)
+                    // Dark mode toggle
+                    Toggle("", isOn: $isDarkMode)
+                        .labelsHidden()
+                        .toggleStyle(SwitchToggleStyle(tint: Color(hex: "#B83A3A")))
+                        .frame(width: 51, height: 31)
                         .padding(.trailing, 20)
                 }
             }
@@ -142,16 +145,16 @@ struct ContentView: View {
             .padding(.bottom, 30)
             
             // Card Type Selector
-            HStack(spacing: 12) {
+            HStack() {
                 Button(action: {
                     cardType = .definition
                 }) {
                     Text("Definitions")
                         .font(.system(size: 16, weight: .semibold))
-                        .foregroundColor(cardType == .definition ? .white : Color(hex: "#636466"))
+                        .foregroundColor(cardType == .definition ? .white : (isDarkMode ? Color(hex: "#FFFFFF") : Color(hex: "#636466")))
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 14)
-                        .background(cardType == .definition ? Color(hex: "#B83A3A") : Color.white)
+                        .background(cardType == .definition ? Color(hex: "#B83A3A") : (isDarkMode ? Color(hex: "#2C2C2E") : Color.white))
                         .cornerRadius(12)
                 }
                 .padding(4)
@@ -161,15 +164,15 @@ struct ContentView: View {
                 }) {
                     Text("Key Terms")
                         .font(.system(size: 16, weight: .semibold))
-                        .foregroundColor(cardType == .keyTerm ? .white : Color(hex: "#636466"))
+                        .foregroundColor(cardType == .keyTerm ? .white : (isDarkMode ? Color(hex: "#FFFFFF") : Color(hex: "#636466")))
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 14)
-                        .background(cardType == .keyTerm ? Color(hex: "#B83A3A") : Color.white)
+                        .background(cardType == .keyTerm ? Color(hex: "#B83A3A") : (isDarkMode ? Color(hex: "#2C2C2E") : Color.white))
                         .cornerRadius(12)
                 }
                 .padding(4)
             }
-            .background(Color(hex: "#FFFFFF"))
+            .background(isDarkMode ? Color(hex: "#2C2C2E") : Color(hex: "#FFFFFF"))
             .cornerRadius(16)
             .padding(.horizontal, 20)
             
@@ -200,11 +203,11 @@ struct ContentView: View {
                     HStack(spacing: 12) {
                         Image(systemName: currentFlashcard?.addToStudyDeck == true ? "checkmark.square.fill" : "square")
                             .font(.system(size: 24))
-                            .foregroundColor(currentFlashcard?.addToStudyDeck == true ? Color(hex: "#B83A3A") : Color(hex: "#636466"))
+                            .foregroundColor(currentFlashcard?.addToStudyDeck == true ? Color(hex: "#B83A3A") : (isDarkMode ? Color(hex: "#A0A0A0") : Color(hex: "#636466")))
                         
-                        Text("Add to my Study Deck")
+                        Text("Add to Study Deck")
                             .font(.system(size: 16, weight: .regular))
-                            .foregroundColor(Color(hex: "#231F20"))
+                            .foregroundColor(isDarkMode ? .white : Color(hex: "#231F20"))
                     }
                     .padding(.vertical, 12)
                 }
@@ -224,10 +227,10 @@ struct ContentView: View {
                 }) {
                     Text("Previous")
                         .font(.system(size: 18, weight: .semibold))
-                        .foregroundColor(Color(hex: "#B83A3A"))
+                        .foregroundColor(isDarkMode ? .white : Color(hex: "#B83A3A"))
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 16)
-                        .background(Color.white)
+                        .background(isDarkMode ? Color(hex: "#B83A3A") : .white)
                         .cornerRadius(12)
                 }
                 
@@ -237,10 +240,10 @@ struct ContentView: View {
                 }) {
                     Text("Next")
                         .font(.system(size: 18, weight: .semibold))
-                        .foregroundColor(Color(hex: "#B83A3A"))
+                        .foregroundColor(isDarkMode ? .white : Color(hex: "#B83A3A"))
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 16)
-                        .background(Color.white)
+                        .background(isDarkMode ? Color(hex: "#B83A3A") : .white)
                         .cornerRadius(12)
                        
                 }

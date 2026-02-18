@@ -40,4 +40,25 @@ struct FlashcardColor {
         return UIColor(hexString: "F5E5E5")
     }
     
+    // Dark mode colors
+    static var darkBackground: UIColor {
+        return UIColor(hexString: "1C1C1E")
+    }
+    
+    static var darkCardBackground: UIColor {
+        return UIColor(hexString: "000000")
+    }
+    
+    static var darkSecondaryBackground: UIColor {
+        return UIColor(hexString: "2C2C2E")
+    }
+    
+    static var darkTextColor: UIColor {
+        return UIColor(hexString: "FFFFFF")
+    }
+    
+    static var darkSecondaryText: UIColor {
+        return UIColor(hexString: "A0A0A0")
+    }
+    
 }
