@@ -11,6 +11,7 @@ import UIKit
 struct FlashCardViewWrapper: UIViewRepresentable {
     let wordMeaning: WordMeaning
     let cardType: FlashCardType
+    let isDarkMode: Bool
     let onNext: () -> Void
     let onPrevious: () -> Void
     
@@ -20,7 +21,8 @@ struct FlashCardViewWrapper: UIViewRepresentable {
             frame: frame,
             wordMeaning: wordMeaning,
             cardType: cardType,
-            hidePreviousButton: false
+            hidePreviousButton: false,
+            isDarkMode: isDarkMode
         )
         cardView.delegate = context.coordinator
         return cardView
@@ -29,7 +31,9 @@ struct FlashCardViewWrapper: UIViewRepresentable {
     func updateUIView(_ uiView: FlashCardView, context: Context) {
         // Update the view if needed
         uiView.wordMeaning = wordMeaning
+        uiView.isDarkMode = isDarkMode
         uiView.setup()
+        uiView.initialSetup()
     }
     
     func makeCoordinator() -> Coordinator {

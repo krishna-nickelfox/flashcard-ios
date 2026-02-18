@@ -11,6 +11,7 @@ import UIKit
 struct ZLSwipeableViewWrapper: UIViewRepresentable {
     let flashcards: [WordMeaning]
     let cardType: FlashCardType
+    let isDarkMode: Bool
     @Binding var currentIndex: Int
     @Binding var coordinatorRef: Coordinator?
     
@@ -43,6 +44,7 @@ struct ZLSwipeableViewWrapper: UIViewRepresentable {
         context.coordinator.swipeableView = swipeableView
         context.coordinator.flashcards = flashcards
         context.coordinator.cardType = cardType
+        context.coordinator.isDarkMode = isDarkMode
         context.coordinator.currentIndex = currentIndex
         
         // Expose coordinator to ContentView
@@ -82,12 +84,14 @@ struct ZLSwipeableViewWrapper: UIViewRepresentable {
         guard let swipeableView = uiView.subviews.first as? ZLSwipeableView else { return }
         
         let previousCardType = context.coordinator.cardType
+        let previousDarkMode = context.coordinator.isDarkMode
         context.coordinator.cardType = cardType
+        context.coordinator.isDarkMode = isDarkMode
         context.coordinator.flashcards = flashcards
         
-        // Reload all views immediately if card type changed
-        if previousCardType != cardType {
-            print("Card type changed from \(previousCardType) to \(cardType) - reloading all cards")
+        // Reload all views immediately if card type or dark mode changed
+        if previousCardType != cardType || previousDarkMode != isDarkMode {
+            print("Card type or dark mode changed - reloading all cards")
             
             // Reset the loaded card index to current position
             context.coordinator.loadedCardIndex = currentIndex
@@ -98,7 +102,7 @@ struct ZLSwipeableViewWrapper: UIViewRepresentable {
                 swipeableView.discardTopCard()
             }
             
-            // Reload with new card type
+            // Reload with new card type/dark mode
             swipeableView.loadViews()
         }
     }
@@ -111,6 +115,7 @@ struct ZLSwipeableViewWrapper: UIViewRepresentable {
         @Binding var currentIndex: Int
         var flashcards: [WordMeaning] = []
         var cardType: FlashCardType = .keyTerm
+        var isDarkMode: Bool = false
         var loadedCardIndex = 0
         weak var swipeableView: ZLSwipeableView?
         
@@ -130,7 +135,8 @@ struct ZLSwipeableViewWrapper: UIViewRepresentable {
                 frame: frame,
                 wordMeaning: wordMeaning,
                 cardType: cardType,
-                hidePreviousButton: false
+                hidePreviousButton: false,
+                isDarkMode: isDarkMode
             )
             cardView.delegate = self
             cardView.isUserInteractionEnabled = true
@@ -182,7 +188,8 @@ struct ZLSwipeableViewWrapper: UIViewRepresentable {
                 frame: frame,
                 wordMeaning: wordMeaning,
                 cardType: cardType,
-                hidePreviousButton: false
+                hidePreviousButton: false,
+                isDarkMode: isDarkMode
             )
             cardView.delegate = self
             

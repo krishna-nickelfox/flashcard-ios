@@ -49,6 +49,7 @@ class FlashCardView: UIView {
     @IBOutlet weak var bottomSpacerView: UIView!
     @IBOutlet weak var wordAndMeaningView: UIView!
     
+    @IBOutlet weak var textView: UITextView!
     
     @IBOutlet weak var hideButtonLineView: UIView!
     
@@ -56,24 +57,31 @@ class FlashCardView: UIView {
     weak var delegate: FlashCardViewProtocol?
     var wordMeaning: WordMeaning?
     var cardType: FlashCardType
+    var isDarkMode: Bool = false
     
     required init(frame: CGRect,
                   wordMeaning: WordMeaning,
                   cardType: FlashCardType,
-                  hidePreviousButton: Bool) {
+                  hidePreviousButton: Bool,
+                  isDarkMode: Bool = false) {
         self.wordMeaning = wordMeaning
         self.cardType = cardType
+        self.isDarkMode = isDarkMode
         super.init(frame: frame)
         self.commonInit()
         self.initialSetup()
     }
     
-    private func initialSetup() {
+    func initialSetup() {
         self.setup()
-        self.topSpacerView.backgroundColor = UIColor(hexString: "#FFFFFF")
-        self.bottomSpacerView.backgroundColor = UIColor(hexString: "#FFFFFF")
-        self.wordAndMeaningView.backgroundColor = UIColor(hexString: "#FFFFFF")
-        self.wordView.backgroundColor = UIColor(hexString: "#FFFFFF")
+        
+        // Update colors based on dark mode
+        self.topSpacerView.backgroundColor = isDarkMode ? FlashcardColor.darkCardBackground : UIColor(hexString: "#FFFFFF")
+        self.bottomSpacerView.backgroundColor = isDarkMode ? FlashcardColor.darkCardBackground : UIColor(hexString: "#FFFFFF")
+        self.wordAndMeaningView.backgroundColor = isDarkMode ? FlashcardColor.darkCardBackground : UIColor(hexString: "#FFFFFF")
+        self.meaningView.backgroundColor = isDarkMode ? UIColor(hexString: "#636466") : UIColor(hexString: "#FAFAFA")
+        self.wordView.backgroundColor = isDarkMode ? FlashcardColor.darkCardBackground : UIColor(hexString: "#FFFFFF")
+        self.textView.textColor = isDarkMode ? .white : UIColor(hexString: "#636466")
         self.meaningView.cornerRadius = 8
         self.innerView.cornerRadius = 8
         self.hideMeaningButton.cornerRadius = 12
@@ -93,11 +101,12 @@ class FlashCardView: UIView {
         self.chapterNumber.setFont(FlashCardFont.h14)
         self.chapterName.setFont(FlashCardFont.p12)
         self.wordLabel.setFont(FlashCardFont.h24)
-        self.wordLabel.textColor = UIColor(hexString: "#000000")
+        self.wordLabel.textColor = isDarkMode ? FlashcardColor.darkTextColor : UIColor(hexString: "#000000")
         self.meaningTextView.setFont(FlashCardFont.p14)
+        self.meaningTextView.textColor = isDarkMode ? FlashcardColor.darkTextColor : UIColor(hexString: "#000000")
         self.hideWordButton.setFont(FlashCardFont.h14)
-        self.hideWordButton.setTitleColor(.systemRed, for: .normal)
-        self.hideButtonLineView.backgroundColor = .systemRed
+        self.hideWordButton.setTitleColor(FlashcardColor.primaryColor, for: .normal)
+        self.hideButtonLineView.backgroundColor = FlashcardColor.primaryColor
         self.hideMeaningButton.setFont(FlashCardFont.h14)
         self.revealWordButton.setFont(FlashCardFont.h14)
         self.hideWordButton.setTitle(FlashCardConstant.hideWord, for: .normal)
@@ -143,22 +152,22 @@ class FlashCardView: UIView {
     }
     
     func setup() {
-        layer.shadowColor = UIColor.white.cgColor
+        layer.shadowColor = isDarkMode ? UIColor.black.cgColor : UIColor.white.cgColor
         layer.shadowOpacity = 0.25
         layer.shadowOffset = CGSize(width: 0, height: 1.5)
         layer.shadowRadius = 4.0
         layer.shouldRasterize = true
         layer.rasterizationScale = UIScreen.main.scale
         layer.cornerRadius = 12
-        self.outerView.backgroundColor = UIColor(hexString: "#FFFFFF")
+        self.outerView.backgroundColor = isDarkMode ? FlashcardColor.darkCardBackground : UIColor(hexString: "#FFFFFF")
         self.outerView.borderWidth = 1
-        self.outerView.borderColor = FlashcardColor.offWhiteColor
+        self.outerView.borderColor = isDarkMode ? FlashcardColor.darkCardBackground : FlashcardColor.offWhiteColor
         self.outerView.cornerRadius = 16
         self.hideMeaningButton.setFont(FlashCardFont.h14)
         self.wordLabel.text = self.wordMeaning?.word
         self.meaningTextView.text = self.wordMeaning?.meaning
         self.chapterName.text = self.wordMeaning?.chapterName
-        self.chapterName.textColor = FlashcardColor.grey636466
+        self.chapterName.textColor = FlashcardColor.darkBackground
          
         let chapterNameHeight = self.chapterName.bounds.height
         if UIDevice.current.userInterfaceIdiom == .phone,
@@ -296,25 +305,35 @@ class FlashCardView: UIView {
             : FlashCardConstant.revealWord
 
         let backgroundColor = isSelected
-            ? FlashcardColor.offWhiteColor
+            ? (isDarkMode ? FlashcardColor.darkSecondaryBackground : FlashcardColor.offWhiteColor)
             : FlashcardColor.lightPinkColor
 
         updateHeight(for: text)
 
         // ✅ Common
         self.revealWordButton.setTitle(text, for: .normal)
+        
+        // Update icon based on state - eye for reveal, eye_slash for hide
+        let iconName = isSelected ? "eye_slash" : "eye"
+        if let iconImage = UIImage(named: iconName) {
+            self.revealWordButton.setImage(iconImage.withRenderingMode(.alwaysTemplate), for: .normal)
+            self.revealWordButton.imageEdgeInsets = UIEdgeInsets(top: 0, left: -8, bottom: 0, right: 0)
+            self.revealWordButton.titleEdgeInsets = UIEdgeInsets(top: 0, left: 8, bottom: 0, right: 0)
+        }
 
         if isSelected {
-            // 🔥 SELECTED STATE
-            self.revealWordButton.setTitleColor(.black, for: .normal)
+            // 🔥 SELECTED STATE (word revealed)
+            self.revealWordButton.setTitleColor(isDarkMode ? FlashcardColor.darkTextColor : .black, for: .normal)
             self.revealWordButton.backgroundColor = backgroundColor
+            self.revealWordButton.tintColor = isDarkMode ? FlashcardColor.darkTextColor : .black
 
-            self.revealWordButton.layer.borderColor = UIColor.black.cgColor
+            self.revealWordButton.layer.borderColor = isDarkMode ? FlashcardColor.darkTextColor.cgColor : UIColor.black.cgColor
             self.revealWordButton.layer.borderWidth = 1
         } else {
-            // 🔥 NORMAL / HIDE STATE
+            // 🔥 NORMAL / HIDE STATE (reveal word button)
             self.revealWordButton.setTitleColor(FlashcardColor.primaryColor, for: .normal)
             self.revealWordButton.backgroundColor = backgroundColor
+            self.revealWordButton.tintColor = FlashcardColor.primaryColor
 
             self.revealWordButton.layer.borderWidth = 0
             self.revealWordButton.layer.borderColor = nil

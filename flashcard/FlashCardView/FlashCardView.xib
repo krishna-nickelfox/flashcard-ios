@@ -39,6 +39,7 @@
                 <outlet property="revealMeaningButtonView" destination="C4O-IQ-Jh0" id="ADn-0V-BNZ"/>
                 <outlet property="revealWordButton" destination="mOU-aL-MbP" id="hCA-vt-heE"/>
                 <outlet property="revealWordButtonHeightConstraint" destination="mPt-4V-2kV" id="jUr-Hc-QvC"/>
+                <outlet property="textView" destination="OQn-s7-mYf" id="tFe-l3-FSb"/>
                 <outlet property="topSpacerView" destination="5as-d4-Nc7" id="vTi-EK-fri"/>
                 <outlet property="wordAndMeaningView" destination="7pK-2j-Nxi" id="U6U-k4-07G"/>
                 <outlet property="wordLabel" destination="ugi-OX-DUh" id="qUd-S0-lR7"/>
@@ -192,7 +193,7 @@
                                                     </subviews>
                                                 </stackView>
                                             </subviews>
-                                            <color key="backgroundColor" red="0.93725490196078431" green="0.93725490196078431" blue="0.93725490196078431" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                             <constraints>
                                                 <constraint firstItem="ZJk-z5-AnI" firstAttribute="top" secondItem="l1f-0Q-OAb" secondAttribute="top" id="Oed-Qm-JyD"/>
                                                 <constraint firstAttribute="trailing" secondItem="ZJk-z5-AnI" secondAttribute="trailing" id="h2c-Gs-Yjt"/>

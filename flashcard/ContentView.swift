@@ -184,6 +184,7 @@ struct ContentView: View {
                 ZLSwipeableViewWrapper(
                     flashcards: viewModel.flashcards,
                     cardType: cardType,
+                    isDarkMode: isDarkMode,
                     currentIndex: $currentIndex,
                     coordinatorRef: $coordinatorRef
                 )
@@ -191,6 +192,7 @@ struct ContentView: View {
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
             }
             .frame(height: 500)
+            .zIndex(1)
             
             Spacer()
                 .frame(height: 20)
@@ -207,7 +209,7 @@ struct ContentView: View {
                         
                         Text("Add to Study Deck")
                             .font(.system(size: 16, weight: .regular))
-                            .foregroundColor(isDarkMode ? .white : Color(hex: "#231F20"))
+                            .foregroundColor(isDarkMode ? .white : Color(hex: "#000000"))
                     }
                     .padding(.vertical, 12)
                 }
