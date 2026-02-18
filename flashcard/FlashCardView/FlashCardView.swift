@@ -313,19 +313,25 @@ class FlashCardView: UIView {
         // ✅ Common
         self.revealWordButton.setTitle(text, for: .normal)
         
-        // Update icon based on state - eye for reveal, eye_slash for hide
-        let iconName = isSelected ? "eye_slash" : "eye"
-        if let iconImage = UIImage(named: iconName) {
-            self.revealWordButton.setImage(iconImage.withRenderingMode(.alwaysTemplate), for: .normal)
-            self.revealWordButton.imageEdgeInsets = UIEdgeInsets(top: 0, left: -8, bottom: 0, right: 0)
-            self.revealWordButton.titleEdgeInsets = UIEdgeInsets(top: 0, left: 8, bottom: 0, right: 0)
+        // Always show eye icon (only when not selected - reveal state)
+        if !isSelected {
+            if let iconImage = UIImage(named: "eye") {
+                self.revealWordButton.setImage(iconImage.withRenderingMode(.alwaysTemplate), for: .normal)
+                self.revealWordButton.imageEdgeInsets = UIEdgeInsets(top: 0, left: -8, bottom: 0, right: 0)
+                self.revealWordButton.titleEdgeInsets = UIEdgeInsets(top: 0, left: 8, bottom: 0, right: 0)
+                self.revealWordButton.tintColor = FlashcardColor.primaryColor
+            }
+        } else {
+            // Remove icon when word is revealed
+            self.revealWordButton.setImage(nil, for: .normal)
+            self.revealWordButton.imageEdgeInsets = .zero
+            self.revealWordButton.titleEdgeInsets = .zero
         }
 
         if isSelected {
             // 🔥 SELECTED STATE (word revealed)
             self.revealWordButton.setTitleColor(isDarkMode ? FlashcardColor.darkTextColor : .black, for: .normal)
             self.revealWordButton.backgroundColor = backgroundColor
-            self.revealWordButton.tintColor = isDarkMode ? FlashcardColor.darkTextColor : .black
 
             self.revealWordButton.layer.borderColor = isDarkMode ? FlashcardColor.darkTextColor.cgColor : UIColor.black.cgColor
             self.revealWordButton.layer.borderWidth = 1
@@ -333,7 +339,6 @@ class FlashCardView: UIView {
             // 🔥 NORMAL / HIDE STATE (reveal word button)
             self.revealWordButton.setTitleColor(FlashcardColor.primaryColor, for: .normal)
             self.revealWordButton.backgroundColor = backgroundColor
-            self.revealWordButton.tintColor = FlashcardColor.primaryColor
 
             self.revealWordButton.layer.borderWidth = 0
             self.revealWordButton.layer.borderColor = nil
