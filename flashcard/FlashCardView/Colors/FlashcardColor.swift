@@ -12,6 +12,10 @@ import UIKit
 
 struct FlashcardColor {
     
+    static var lightBackground: UIColor {
+        return UIColor(hexString: "#F9F4F4")
+    }
+    
     static var grey636466: UIColor {
         return UIColor(hexString: "636466")
     }
@@ -29,7 +33,7 @@ struct FlashcardColor {
     }
     
     static var offWhiteColor: UIColor {
-        return UIColor.init(hexString: "FFFFFF").withAlphaComponent(0.9)
+        return UIColor.init(hexString: "FFFFFF").withAlphaComponent(1)
     }
     
     static var primaryColor: UIColor {
@@ -59,6 +63,14 @@ struct FlashcardColor {
     
     static var darkSecondaryText: UIColor {
         return UIColor(hexString: "A0A0A0")
+    }
+    
+    static var darkDefinitionBackground: UIColor {
+        return UIColor(hexString: "3A3A3C")
+    }
+    
+    static var lightGreyBackground: UIColor {
+        return UIColor(hexString: "F5F5F5")
     }
     
 }

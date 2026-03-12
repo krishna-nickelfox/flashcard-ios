@@ -1,14 +1,14 @@
 //
-//  ZLSwipeableViewWrapper.swift
+//  ZLSwipeableViewSwiftUIWrapper.swift
 //  flashcard
 //
-//  SwiftUI wrapper for ZLSwipeableView with card stack
+//  SwiftUI wrapper for ZLSwipeableView using SwiftUI cards
 //
 
 import SwiftUI
 import UIKit
 
-struct ZLSwipeableViewWrapper: UIViewRepresentable {
+struct ZLSwipeableViewSwiftUIWrapper: UIViewRepresentable {
     let flashcards: [WordMeaning]
     let cardType: FlashCardType
     let isDarkMode: Bool
@@ -21,19 +21,18 @@ struct ZLSwipeableViewWrapper: UIViewRepresentable {
         
         let swipeableView = ZLSwipeableView(frame: .zero)
         swipeableView.backgroundColor = .clear
-        swipeableView.numberOfActiveView = 3 // Show 3 cards stacked
+        swipeableView.numberOfActiveView = 3
         swipeableView.translatesAutoresizingMaskIntoConstraints = false
-        swipeableView.delegate = context.coordinator // Set delegate for rewind
+        swipeableView.delegate = context.coordinator
         
         // Configure swipe behavior
-        swipeableView.minTranslationInPercent = 0.15 // Reduced from 0.25 - easier to swipe
-        swipeableView.minVelocityInPointPerSecond = 500 // Reduced from 750 - easier to swipe
-        swipeableView.allowedDirection = .All // Allow all directions
-        swipeableView.onlySwipeTopCard = true // Only top card is swipeable
+        swipeableView.minTranslationInPercent = 0.15
+        swipeableView.minVelocityInPointPerSecond = 500
+        swipeableView.allowedDirection = .All
+        swipeableView.onlySwipeTopCard = true
         
         containerView.addSubview(swipeableView)
         
-        // Center the swipeable view
         NSLayoutConstraint.activate([
             swipeableView.centerXAnchor.constraint(equalTo: containerView.centerXAnchor),
             swipeableView.centerYAnchor.constraint(equalTo: containerView.centerYAnchor),
@@ -47,7 +46,6 @@ struct ZLSwipeableViewWrapper: UIViewRepresentable {
         context.coordinator.isDarkMode = isDarkMode
         context.coordinator.currentIndex = currentIndex
         
-        // Expose coordinator to ContentView
         DispatchQueue.main.async {
             coordinatorRef = context.coordinator
         }
@@ -56,25 +54,8 @@ struct ZLSwipeableViewWrapper: UIViewRepresentable {
             return context.coordinator.nextCardView()
         }
         
-        swipeableView.didStart = { view, location in
-            print("Started swiping at: \(location)")
-        }
-        
-        swipeableView.swiping = { view, location, translation in
-            print("Swiping - translation: \(translation)")
-        }
-        
         swipeableView.didSwipe = { view, direction, vector in
-            print("Did swipe in direction: \(direction)")
             context.coordinator.handleSwipe(direction: direction)
-        }
-        
-        swipeableView.didCancel = { view in
-            print("Card swipe cancelled")
-        }
-        
-        swipeableView.didEnd = { view, location in
-            print("Swipe ended at: \(location)")
         }
         
         return containerView
@@ -89,20 +70,14 @@ struct ZLSwipeableViewWrapper: UIViewRepresentable {
         context.coordinator.isDarkMode = isDarkMode
         context.coordinator.flashcards = flashcards
         
-        // Reload all views immediately if card type or dark mode changed
         if previousCardType != cardType || previousDarkMode != isDarkMode {
-            print("Card type or dark mode changed - reloading all cards")
-            
-            // Reset the loaded card index to current position
             context.coordinator.loadedCardIndex = currentIndex
             
-            // Remove all active views
             let activeViews = swipeableView.activeViews()
-            for view in activeViews {
+            for _ in activeViews {
                 swipeableView.discardTopCard()
             }
             
-            // Reload with new card type/dark mode
             swipeableView.loadViews()
         }
     }
@@ -111,7 +86,7 @@ struct ZLSwipeableViewWrapper: UIViewRepresentable {
         Coordinator(currentIndex: $currentIndex)
     }
     
-    class Coordinator: NSObject, FlashCardViewProtocol, ZLSwipeableViewDelegate {
+    class Coordinator: NSObject, ZLSwipeableViewDelegate {
         @Binding var currentIndex: Int
         var flashcards: [WordMeaning] = []
         var cardType: FlashCardType = .keyTerm
@@ -126,35 +101,42 @@ struct ZLSwipeableViewWrapper: UIViewRepresentable {
         func nextCardView() -> UIView? {
             guard !flashcards.isEmpty else { return nil }
             
-            // Loop infinitely by using modulo
             let actualIndex = loadedCardIndex % flashcards.count
             let wordMeaning = flashcards[actualIndex]
-            let frame = CGRect(x: 0, y: 0, width: 350, height: 500)
             
-            let cardView = FlashCardView(
-                frame: frame,
+            // First card loaded is the top card
+            let isTopCard = (loadedCardIndex == currentIndex)
+            
+            // Create SwiftUI view
+            let swiftUIView = FlashCardSwiftUIView(
                 wordMeaning: wordMeaning,
                 cardType: cardType,
-                hidePreviousButton: false,
-                isDarkMode: isDarkMode
+                isDarkMode: isDarkMode,
+                isTopCard: isTopCard
             )
-            cardView.delegate = self
-            cardView.isUserInteractionEnabled = true
-            cardView.backgroundColor = .clear
             
-            print("Created card \(loadedCardIndex) (actual: \(actualIndex)): \(wordMeaning.word)")
+            // Wrap in UIHostingController
+            let hostingController = UIHostingController(rootView: swiftUIView)
+            hostingController.view.backgroundColor = .clear
+            hostingController.view.frame = CGRect(x: 0, y: 0, width: 350, height: 500)
+            
+            // Start with zero opacity to hide the card while it's being added
+            hostingController.view.alpha = 0.0
+            
+            // Fade in after a short delay to allow positioning
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
+                UIView.animate(withDuration: 0.3) {
+                    hostingController.view.alpha = 1.0
+                }
+            }
             
             loadedCardIndex += 1
-            return cardView
+            return hostingController.view
         }
         
         func handleSwipe(direction: Direction) {
-            print("Handling swipe - current index: \(currentIndex), direction: \(direction)")
-            
-            // Loop infinitely using modulo
             DispatchQueue.main.async {
                 self.currentIndex = (self.currentIndex + 1) % self.flashcards.count
-                print("Updated index to: \(self.currentIndex)")
             }
         }
         
@@ -165,12 +147,10 @@ struct ZLSwipeableViewWrapper: UIViewRepresentable {
         func didTapPreviousButton() {
             guard !flashcards.isEmpty else { return }
             
-            // Loop backwards infinitely using modulo
             DispatchQueue.main.async {
                 self.currentIndex = (self.currentIndex - 1 + self.flashcards.count) % self.flashcards.count
             }
             
-            // Trigger rewind
             let previousIndex = (currentIndex - 1 + flashcards.count) % flashcards.count
             swipeableView?.rewind(viewIndex: previousIndex)
         }
@@ -179,28 +159,40 @@ struct ZLSwipeableViewWrapper: UIViewRepresentable {
         func getPreviousCard() -> UIView? {
             guard !flashcards.isEmpty else { return nil }
             
-            // Loop backwards infinitely using modulo
             let previousIndex = (currentIndex - 1 + flashcards.count) % flashcards.count
             let wordMeaning = flashcards[previousIndex]
-            let frame = CGRect(x: 0, y: 0, width: 350, height: 500)
             
-            let cardView = FlashCardView(
-                frame: frame,
+            // Previous card becomes the top card
+            let isTopCard = true
+            
+            let swiftUIView = FlashCardSwiftUIView(
                 wordMeaning: wordMeaning,
                 cardType: cardType,
-                hidePreviousButton: false,
-                isDarkMode: isDarkMode
+                isDarkMode: isDarkMode,
+                isTopCard: isTopCard
             )
-            cardView.delegate = self
             
-            // Adjust loaded index to maintain proper card loading
+            let hostingController = UIHostingController(rootView: swiftUIView)
+            hostingController.view.backgroundColor = .clear
+            hostingController.view.frame = CGRect(x: 0, y: 0, width: 350, height: 500)
+            
+            // Start with zero opacity
+            hostingController.view.alpha = 0.0
+            
+            // Fade in after positioning
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
+                UIView.animate(withDuration: 0.3) {
+                    hostingController.view.alpha = 1.0
+                }
+            }
+            
             loadedCardIndex = currentIndex
             
-            return cardView
+            return hostingController.view
         }
         
         func passViewIndexValue(viewIndexValue: Int) {
-            // Optional: handle view index updates
+            // Optional
         }
     }
 }

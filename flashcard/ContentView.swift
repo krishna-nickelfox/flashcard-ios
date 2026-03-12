@@ -16,8 +16,8 @@ struct ContentView: View {
     
     // UI State
     @State private var currentIndex = 0
-    @State private var cardType: FlashCardType = .keyTerm
-    @State private var coordinatorRef: ZLSwipeableViewWrapper.Coordinator?
+    @State private var cardType: FlashCardType = .definition
+    @State private var coordinatorRef: ZLSwipeableViewSwiftUIWrapper.Coordinator?
     @State private var isDarkMode = false
     
     var currentFlashcard: WordMeaning? {
@@ -33,19 +33,19 @@ struct ContentView: View {
     var body: some View {
         ZStack {
             // Background
-            (isDarkMode ? Color(hex: "#1C1C1E") : Color(hex: "#F9F4F4"))
+            (isDarkMode ? Color.flashcardDarkBackground : Color.flashcardLightBackground)
                 .ignoresSafeArea()
             
             if viewModel.isLoading {
                 // Loading State
                 VStack(spacing: 20) {
                     ProgressView()
-                        .progressViewStyle(CircularProgressViewStyle(tint: Color(hex: "#B83A3A")))
+                        .progressViewStyle(CircularProgressViewStyle(tint: Color.flashcardPrimary))
                         .scaleEffect(1.5)
                     
                     Text("Loading Flashcards...")
                         .font(.system(size: 18, weight: .medium))
-                        .foregroundColor(isDarkMode ? .white : Color(hex: "#231F20"))
+                        .foregroundColor(isDarkMode ? Color.flashcardDarkText : Color.flashcardBlack)
                 }
             } else if let errorMessage = viewModel.errorMessage, viewModel.flashcards.isEmpty {
                 // Error State (only if no flashcards available)
@@ -56,11 +56,11 @@ struct ContentView: View {
                     
                     Text("Error Loading Flashcards")
                         .font(.system(size: 20, weight: .bold))
-                        .foregroundColor(Color(hex: "#231F20"))
+                        .foregroundColor(Color.flashcardBlack)
                     
                     Text(errorMessage)
                         .font(.system(size: 14))
-                        .foregroundColor(.gray)
+                        .foregroundColor(Color.flashcardGrey)
                         .multilineTextAlignment(.center)
                         .padding(.horizontal, 40)
                     
@@ -74,7 +74,7 @@ struct ContentView: View {
                             .foregroundColor(.white)
                             .padding(.horizontal, 30)
                             .padding(.vertical, 12)
-                            .background(Color(hex: "#B83A3A"))
+                            .background(Color.flashcardPrimary)
                             .cornerRadius(25)
                     }
                 }
@@ -87,7 +87,7 @@ struct ContentView: View {
                     
                     Text("No Flashcards Available")
                         .font(.system(size: 20, weight: .bold))
-                        .foregroundColor(Color(hex: "#231F20"))
+                        .foregroundColor(Color.flashcardBlack)
                 }
             } else {
                 // Content State
@@ -124,11 +124,11 @@ struct ContentView: View {
                     VStack(spacing: 4) {
                         Text("Flashcard")
                             .font(.system(size: 20, weight: .bold))
-                            .foregroundColor(isDarkMode ? .white : Color(hex: "#231F20"))
+                            .foregroundColor(isDarkMode ? Color.flashcardDarkText : Color.flashcardBlack)
                         
                         Text("Essentials of Fire Fighting, 7th Edition")
                             .font(.system(size: 14, weight: .regular))
-                            .foregroundColor(isDarkMode ? Color(hex: "#A0A0A0") : Color(hex: "#636466"))
+                            .foregroundColor(isDarkMode ? Color.flashcardDarkSecondaryText : Color.flashcardGrey)
                     }
                     
                     Spacer()
@@ -136,7 +136,7 @@ struct ContentView: View {
                     // Dark mode toggle
                     Toggle("", isOn: $isDarkMode)
                         .labelsHidden()
-                        .toggleStyle(SwitchToggleStyle(tint: Color(hex: "#B83A3A")))
+                        .toggleStyle(SwitchToggleStyle(tint: Color.flashcardPrimary))
                         .frame(width: 51, height: 31)
                         .padding(.trailing, 20)
                 }
@@ -149,12 +149,12 @@ struct ContentView: View {
                 Button(action: {
                     cardType = .definition
                 }) {
-                    Text("Definitions")
+                    Text("Key Terms")
                         .font(.system(size: 16, weight: .semibold))
-                        .foregroundColor(cardType == .definition ? .white : (isDarkMode ? Color(hex: "#FFFFFF") : Color(hex: "#636466")))
+                        .foregroundColor(cardType == .definition ? .white : (isDarkMode ? Color.flashcardDarkText : Color.flashcardGrey))
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 14)
-                        .background(cardType == .definition ? Color(hex: "#B83A3A") : (isDarkMode ? Color(hex: "#2C2C2E") : Color.white))
+                        .background(cardType == .definition ? Color.flashcardPrimary : (isDarkMode ? Color.flashcardDarkSecondary : Color.white))
                         .cornerRadius(12)
                 }
                 .padding(4)
@@ -162,40 +162,36 @@ struct ContentView: View {
                 Button(action: {
                     cardType = .keyTerm
                 }) {
-                    Text("Key Terms")
+                    Text("Definitions")
                         .font(.system(size: 16, weight: .semibold))
-                        .foregroundColor(cardType == .keyTerm ? .white : (isDarkMode ? Color(hex: "#FFFFFF") : Color(hex: "#636466")))
+                        .foregroundColor(cardType == .keyTerm ? .white : (isDarkMode ? Color.flashcardDarkText : Color.flashcardGrey))
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 14)
-                        .background(cardType == .keyTerm ? Color(hex: "#B83A3A") : (isDarkMode ? Color(hex: "#2C2C2E") : Color.white))
+                        .background(cardType == .keyTerm ? Color.flashcardPrimary : (isDarkMode ? Color.flashcardDarkSecondary : Color.white))
                         .cornerRadius(12)
                 }
                 .padding(4)
             }
-            .background(isDarkMode ? Color(hex: "#2C2C2E") : Color(hex: "#FFFFFF"))
+            .background(isDarkMode ? Color.flashcardDarkSecondary : Color.white)
             .cornerRadius(16)
             .padding(.horizontal, 20)
             
-            Spacer()
-                .frame(height: 25)
-            
             // Swipeable Card Stack
             GeometryReader { geometry in
-                ZLSwipeableViewWrapper(
+                ZLSwipeableViewSwiftUIWrapper(
                     flashcards: viewModel.flashcards,
                     cardType: cardType,
                     isDarkMode: isDarkMode,
                     currentIndex: $currentIndex,
                     coordinatorRef: $coordinatorRef
                 )
-                .frame(width: min(geometry.size.width - 40, 350), height: 500)
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .frame(height: 500)
             }
             .frame(height: 500)
             .zIndex(1)
             
             Spacer()
-                .frame(height: 20)
+                .frame(height: 40)
             
             // Add to Study Deck Checkbox
             HStack {
@@ -205,11 +201,11 @@ struct ContentView: View {
                     HStack(spacing: 12) {
                         Image(systemName: currentFlashcard?.addToStudyDeck == true ? "checkmark.square.fill" : "square")
                             .font(.system(size: 24))
-                            .foregroundColor(currentFlashcard?.addToStudyDeck == true ? Color(hex: "#B83A3A") : (isDarkMode ? Color(hex: "#A0A0A0") : Color(hex: "#636466")))
+                            .foregroundColor(currentFlashcard?.addToStudyDeck == true ? Color.flashcardPrimary : (isDarkMode ? Color.flashcardDarkSecondaryText : Color.flashcardGrey))
                         
                         Text("Add to Study Deck")
                             .font(.system(size: 16, weight: .regular))
-                            .foregroundColor(isDarkMode ? .white : Color(hex: "#000000"))
+                            .foregroundColor(isDarkMode ? Color.flashcardDarkText : .black)
                     }
                     .padding(.vertical, 12)
                 }
@@ -229,10 +225,10 @@ struct ContentView: View {
                 }) {
                     Text("Previous")
                         .font(.system(size: 18, weight: .semibold))
-                        .foregroundColor(isDarkMode ? .white : Color(hex: "#B83A3A"))
+                        .foregroundColor(isDarkMode ? Color.flashcardDarkText : Color.flashcardPrimary)
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 16)
-                        .background(isDarkMode ? Color(hex: "#B83A3A") : .white)
+                        .background(isDarkMode ? Color.flashcardPrimary : .white)
                         .cornerRadius(12)
                 }
                 
@@ -242,10 +238,10 @@ struct ContentView: View {
                 }) {
                     Text("Next")
                         .font(.system(size: 18, weight: .semibold))
-                        .foregroundColor(isDarkMode ? .white : Color(hex: "#B83A3A"))
+                        .foregroundColor(isDarkMode ? Color.flashcardDarkText : Color.flashcardPrimary)
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 16)
-                        .background(isDarkMode ? Color(hex: "#B83A3A") : .white)
+                        .background(isDarkMode ? Color.flashcardPrimary : .white)
                         .cornerRadius(12)
                        
                 }
@@ -271,28 +267,6 @@ struct ContentView: View {
         Task {
             await viewModel.toggleStudyDeck(at: currentIndex)
         }
-    }
-}
-
-// Helper extension for hex colors in SwiftUI
-extension Color {
-    init(hex: String) {
-        let hex = hex.trimmingCharacters(in: CharacterSet.alphanumerics.inverted)
-        var int: UInt64 = 0
-        Scanner(string: hex).scanHexInt64(&int)
-        let a, r, g, b: UInt64
-        switch hex.count {
-        case 6: (a, r, g, b) = (255, int >> 16, int >> 8 & 0xFF, int & 0xFF)
-        case 8: (a, r, g, b) = (int >> 24, int >> 16 & 0xFF, int >> 8 & 0xFF, int & 0xFF)
-        default: (a, r, g, b) = (1, 1, 1, 0)
-        }
-        self.init(
-            .sRGB,
-            red: Double(r) / 255,
-            green: Double(g) / 255,
-            blue:  Double(b) / 255,
-            opacity: Double(a) / 255
-        )
     }
 }
 
